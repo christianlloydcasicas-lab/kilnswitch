@@ -7,9 +7,11 @@ import (
 	"gno.land/p/nt/ufmt/v0"
 )
 
+const realmPath = "/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch"
+
 // Render serves the interactive Markdown UI in gnoweb.
 func Render(path string) string {
-	cleanPath := strings.TrimSpace(path)
+	cleanPath := strings.Trim(strings.TrimSpace(path), "/")
 	if cleanPath != "" {
 		return renderProjectDetail(cleanPath)
 	}
@@ -28,17 +30,18 @@ func renderHome() string {
 	}
 
 	sb.WriteString("## Registered Projects\n\n")
-	sb.WriteString("| Project ID | Name | Admin | Flags | Status Page |\n")
+	sb.WriteString("| Project ID | Name | Admin | Flags | Dashboard |\n")
 	sb.WriteString("| :--- | :--- | :--- | :---: | :--- |\n")
 
 	projects.Iterate("", "", func(key string, value any) bool {
 		proj := value.(*Project)
 		sb.WriteString(ufmt.Sprintf(
-			"| `%s` | %s | `%s` | %d | [Inspect](/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch:%s) |\n",
+			"| `%s` | %s | `%s` | %d | [Inspect →](%s:%s) |\n",
 			proj.ID,
-			proj.Name,
-			proj.Admin.String(),
+			escapeCell(proj.Name),
+			shortAddr(proj.Admin),
 			proj.Flags.Count(),
+			realmPath,
 			proj.ID,
 		))
 		return false
@@ -47,7 +50,7 @@ func renderHome() string {
 	sb.WriteString("\n---\n")
 	sb.WriteString("### Quick Cross-Realm Integration\n")
 	sb.WriteString("```go\n")
-	sb.WriteString("import \"gno.land/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch\"\n\n")
+	sb.WriteString("import \"gno.land" + realmPath + "\"\n\n")
 	sb.WriteString("func Withdraw(cur realm, amount int64) {\n")
 	sb.WriteString("    kilnswitch.RequireActive(\"my_vault\", \"withdrawals\")\n")
 	sb.WriteString("    // ... protected logic ...\n")
@@ -60,35 +63,34 @@ func renderHome() string {
 func renderProjectDetail(projectID string) string {
 	proj, ok := getProject(projectID)
 	if !ok {
-		return ufmt.Sprintf("# Project Not Found\n\nNo project registered with ID `%s`.\n\n[← Back to Registry](/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch)", projectID)
+		return ufmt.Sprintf("# Project Not Found\n\nNo project registered with ID `%s`.\n\n[← Back to Registry](%s)", projectID, realmPath)
 	}
 
 	var sb strings.Builder
 	sb.WriteString(ufmt.Sprintf("# %s (`%s`)\n\n", proj.Name, proj.ID))
-	sb.WriteString(ufmt.Sprintf("%s\n\n", proj.Description))
+	if strings.TrimSpace(proj.Description) != "" {
+		sb.WriteString(ufmt.Sprintf("%s\n\n", proj.Description))
+	}
 	sb.WriteString(ufmt.Sprintf("- **Admin:** `%s`\n", proj.Admin.String()))
 	sb.WriteString(ufmt.Sprintf("- **Guardians:** %d assigned\n", proj.Guardians.Size()))
 	sb.WriteString(ufmt.Sprintf("- **Created at Block:** #%d\n\n", proj.CreatedAt))
 
 	sb.WriteString("## Feature Flags & Circuit Breakers\n\n")
 	if proj.Flags.Count() == 0 {
-		sb.WriteString("_No flags configured yet._\n\n")
+		sb.WriteString("> _No flags configured yet. Call `SetFlag` to register a feature toggle or circuit breaker._\n\n")
 	} else {
 		sb.WriteString("| Flag Key | State | Rollout | Updated Block | Audit Reason |\n")
 		sb.WriteString("| :--- | :--- | :---: | :---: | :--- |\n")
 
 		proj.Flags.Iterate(func(key string, cfg ks.FlagConfig) bool {
-			status := "🟢 ACTIVE"
-			if !cfg.Enabled || cfg.RolloutPct == 0 {
-				status = "🔴 TRIPPED"
-			}
+			status := formatStatusBadge(cfg.Enabled, cfg.RolloutPct)
 			sb.WriteString(ufmt.Sprintf(
 				"| `%s` | %s | %d%% | #%d | %s |\n",
 				key,
 				status,
 				cfg.RolloutPct,
 				cfg.UpdatedAt,
-				cfg.Reason,
+				escapeCell(cfg.Reason),
 			))
 			return false
 		})
@@ -97,17 +99,14 @@ func renderProjectDetail(projectID string) string {
 
 	sb.WriteString("## On-Chain Toggle Audit Log\n\n")
 	if len(proj.History) == 0 {
-		sb.WriteString("_No toggle events recorded yet._\n\n")
+		sb.WriteString("> _No toggle events recorded yet._\n\n")
 	} else {
 		sb.WriteString("| Block | Action | Flag | Result | Actor | Reason |\n")
 		sb.WriteString("| :---: | :---: | :--- | :---: | :--- | :--- |\n")
 
 		for i := len(proj.History) - 1; i >= 0; i-- {
 			ev := proj.History[i]
-			badge := "🟢 ACTIVE"
-			if !ev.Enabled || ev.RolloutPct == 0 {
-				badge = "🔴 TRIPPED"
-			}
+			badge := formatStatusBadge(ev.Enabled, ev.RolloutPct)
 			sb.WriteString(ufmt.Sprintf(
 				"| #%d | `%s` | `%s` | %s (%d%%) | `%s` | %s |\n",
 				ev.BlockHeight,
@@ -116,14 +115,37 @@ func renderProjectDetail(projectID string) string {
 				badge,
 				ev.RolloutPct,
 				shortAddr(ev.Actor),
-				ev.Reason,
+				escapeCell(ev.Reason),
 			))
 		}
 		sb.WriteString("\n")
 	}
 
-	sb.WriteString("[← Back to All Projects](/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch)\n")
+	sb.WriteString("### Integrate This Project in Your Realm\n")
+	sb.WriteString("```go\n")
+	sb.WriteString("kilnswitch.RequireActive(\"" + proj.ID + "\", \"withdrawals\")\n")
+	sb.WriteString("```\n\n")
+
+	sb.WriteString(ufmt.Sprintf("[← Back to All Projects](%s)\n", realmPath))
 	return sb.String()
+}
+
+func formatStatusBadge(enabled bool, rolloutPct uint8) string {
+	if !enabled || rolloutPct == 0 {
+		return "🔴 TRIPPED"
+	}
+	if rolloutPct < 100 {
+		return "🟡 GRADUAL"
+	}
+	return "🟢 ACTIVE"
+}
+
+func escapeCell(s string) string {
+	s = strings.TrimSpace(s)
+	if s == "" {
+		return "—"
+	}
+	return strings.ReplaceAll(s, "|", "\\|")
 }
 
 func shortAddr(a address) string {
