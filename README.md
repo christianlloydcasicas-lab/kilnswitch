@@ -6,6 +6,8 @@
 
 ## Live Testnet Deployments (`onyx-1`)
 
+* **2-Minute Video Walkthrough:** https://youtu.be/VXmS29YFYGQ
+
 * **Control Plane Realm (`r/kilnswitch`):** https://onyx.testnets.gno.land/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch
 * **Sample Protected Consumer (`r/demo_vault`):** https://onyx.testnets.gno.land/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/demo_vault
 * **Pure Library Package (`p/kilnswitch`):** `gno.land/p/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch`
