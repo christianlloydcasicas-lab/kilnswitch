@@ -4,7 +4,7 @@
 
 ---
 
-## Live Testnet Deployments (`gnoland-1`)
+## Live Mainnet Deployments (`gnoland-1`)
 
 * **2-Minute Video Walkthrough:** https://youtu.be/VXmS29YFYGQ
 
