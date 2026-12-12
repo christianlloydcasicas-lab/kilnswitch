@@ -3,11 +3,11 @@ package kilnswitch
 import (
 	"strings"
 
-	ks "gno.land/p/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch"
+	ks "gno.land/p/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch"
 	"gno.land/p/nt/ufmt/v0"
 )
 
-const realmPath = "/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch"
+const realmPath = "/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch"
 
 // Render serves the interactive Markdown UI in gnoweb.
 func Render(path string) string {

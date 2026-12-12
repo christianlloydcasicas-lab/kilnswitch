@@ -4,7 +4,7 @@ import (
 	"chain/runtime"
 	"chain/runtime/unsafe"
 
-	ks "gno.land/p/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch"
+	ks "gno.land/p/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch"
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/ufmt/v0"
 )

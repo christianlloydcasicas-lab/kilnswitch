@@ -4,13 +4,13 @@
 
 ---
 
-## Live Testnet Deployments (`onyx-1`)
+## Live Testnet Deployments (`gnoland-1`)
 
 * **2-Minute Video Walkthrough:** https://youtu.be/VXmS29YFYGQ
 
-* **Control Plane Realm (`r/kilnswitch`):** https://onyx.testnets.gno.land/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch
-* **Sample Protected Consumer (`r/demo_vault`):** https://onyx.testnets.gno.land/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/demo_vault
-* **Pure Library Package (`p/kilnswitch`):** `gno.land/p/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch`
+* **Control Plane Realm (`r/kilnswitch`):** https://gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch
+* **Sample Protected Consumer (`r/demo_vault`):** https://gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/demo_vault
+* **Pure Library Package (`p/kilnswitch`):** `gno.land/p/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch`
 
 ---
 
@@ -32,7 +32,7 @@
 
 ### Option A: Cross-Realm Guard (`r/kilnswitch`)
 ```go
-import "gno.land/r/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch"
+import "gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch"
 
 func Withdraw(cur realm, amount int64) {
 	// Automatically panics (reverts) with the audit reason if paused or tripped
@@ -44,7 +44,7 @@ func Withdraw(cur realm, amount int64) {
 
 ### Option B: Embedded Pure Package (`p/kilnswitch`)
 ```go
-import ks "gno.land/p/g1p8hh3ne35s34m54kycv9k7hhe8ynk3dkyg5rlg/kilnswitch"
+import ks "gno.land/p/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch"
 
 var flags = ks.NewFlagSet()
 
