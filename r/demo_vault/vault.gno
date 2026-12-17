@@ -1,4 +1,4 @@
-package demo_vault
+package demo_vault_v1
 
 import (
 	"chain/runtime/unsafe"
@@ -6,7 +6,7 @@ import (
 
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/ufmt/v0"
-	"gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch"
+	"gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch_v1"
 )
 
 const projectID = "my_vault"
@@ -52,7 +52,7 @@ func getBalance(addr string) int64 {
 func Render(path string) string {
 	var sb strings.Builder
 	sb.WriteString("# Demo Vault (Protected by KilnSwitch)\n\n")
-	sb.WriteString("This consumer realm imports `gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch` and enforces `RequireActive` guards on deposits and withdrawals.\n\n")
+	sb.WriteString("This consumer realm imports `gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch_v1` and enforces `RequireActive` guards on deposits and withdrawals.\n\n")
 
 	depStatus := "🟢 ACTIVE"
 	if !kilnswitch.IsActive(projectID, "deposits") {
@@ -66,6 +66,6 @@ func Render(path string) string {
 	sb.WriteString("## Live Circuit-Breaker Status\n\n")
 	sb.WriteString(ufmt.Sprintf("- **Deposits (`deposits`):** %s\n", depStatus))
 	sb.WriteString(ufmt.Sprintf("- **Withdrawals (`withdrawals`):** %s\n\n", withStatus))
-	sb.WriteString("[Open KilnSwitch Control Plane →](/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch:my_vault)\n")
+	sb.WriteString("[Open KilnSwitch Control Plane →](/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch_v1:my_vault)\n")
 	return sb.String()
 }

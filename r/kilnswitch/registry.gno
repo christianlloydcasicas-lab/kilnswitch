@@ -1,10 +1,10 @@
-package kilnswitch
+package kilnswitch_v1
 
 import (
 	"chain/runtime"
 	"chain/runtime/unsafe"
 
-	ks "gno.land/p/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch"
+	ks "gno.land/p/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch_v1"
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/ufmt/v0"
 )

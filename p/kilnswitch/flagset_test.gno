@@ -1,4 +1,4 @@
-package kilnswitch
+package kilnswitch_v1
 
 import (
 	"testing"

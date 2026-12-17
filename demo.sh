@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -e
 
-PKG="gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch"
-VAULT_PKG="gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/demo_vault"
+PKG="gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/kilnswitch_v1"
+VAULT_PKG="gno.land/r/g1sj0rglavvfqfrg5nd4h4lhdle5vtqqp44xap5e/demo_vault_v1"
 KEY="mainnet_live"
 FLAGS="-gas-fee 1000000ugnot -gas-wanted 10000000 -chainid gnoland-1 -remote https://gno.land"
 
